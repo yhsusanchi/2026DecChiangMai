@@ -25,9 +25,11 @@
               latte: '#C8A98E',
               mocha: '#8C6D53',
               espresso: '#4A3B32',
-              muted: '#8D7F75',
+              muted: '#7D6F65',
               accent: '#B58363',
-              sage: '#7D9282',
+              sage: '#5E7A66',
+              sageBg: '#EDF3EE',
+              sageBorder: '#C5D8C9',
               terracotta: '#C47457'
             }
           },
@@ -40,6 +42,7 @@
   </script>
   <style>
     * { -webkit-tap-highlight-color: transparent; }
+    html { font-size: 17px; } /* 全站字型等比例放大一號基準 */
     body {
       background-color: #F7F3EE;
       color: #4A3B32;
@@ -48,7 +51,7 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .safe-bottom { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+    .safe-bottom { padding-bottom: calc(5.25rem + env(safe-area-inset-bottom)); }
     .nav-safe { padding-bottom: env(safe-area-inset-bottom); }
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(8px); }
@@ -60,35 +63,35 @@
 <body class="min-h-screen antialiased selection:bg-milk-latte/30">
 
   <!-- Top App Bar -->
-  <header class="sticky top-0 z-30 bg-milk-bg/90 backdrop-blur-md border-b border-milk-border/80 px-4 py-3">
+  <header class="sticky top-0 z-30 bg-milk-bg/92 backdrop-blur-md border-b border-milk-border/80 px-4 py-3.5">
     <div class="max-w-lg mx-auto flex items-center justify-between">
       <div>
         <div class="flex items-center gap-2">
-          <span class="text-xs font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-milk-soft text-milk-mocha">CNX 2026</span>
-          <span id="syncStatus" class="inline-flex items-center gap-1 text-[11px] text-milk-muted">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>連線中
+          <span class="text-xs font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-milk-soft text-milk-mocha">CNX 2026</span>
+          <span id="syncStatus" class="inline-flex items-center gap-1.5 text-xs text-milk-muted font-medium">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>連線中
           </span>
         </div>
-        <h1 class="text-lg font-bold text-milk-espresso tracking-tight mt-0.5">清邁跨年 Chill 慢旅</h1>
+        <h1 class="text-xl font-bold text-milk-espresso tracking-tight mt-0.5">清邁跨年 Chill 慢旅</h1>
       </div>
       <div class="text-right">
-        <div class="text-xs font-medium text-milk-mocha">12/26 – 12/31</div>
-        <div class="text-[11px] text-milk-muted">Susan · Jei · Perry</div>
+        <div class="text-sm font-bold text-milk-mocha">12/26 – 12/31</div>
+        <div class="text-xs text-milk-muted font-medium">Susan · Jei · Perry</div>
       </div>
     </div>
   </header>
 
   <!-- Main Content Container -->
-  <main id="appMain" class="max-w-lg mx-auto px-4 pt-3 safe-bottom"></main>
+  <main id="appMain" class="max-w-lg mx-auto px-4 pt-3.5 safe-bottom"></main>
 
-  <!-- Receipt Lightbox Modal -->
-  <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeReceiptModal()">
-    <div class="relative max-w-md w-full bg-milk-card rounded-2xl p-3 shadow-2xl" onclick="event.stopPropagation()">
-      <div class="flex items-center justify-between pb-2 mb-2 border-b border-milk-border">
-        <span id="receiptModalTitle" class="text-sm font-semibold text-milk-espresso">收據明細</span>
-        <button onclick="closeReceiptModal()" class="w-8 h-8 rounded-full bg-milk-soft text-milk-espresso flex items-center justify-center text-sm font-bold">✕</button>
+  <!-- Receipt / Photo Lightbox Modal -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeReceiptModal()">
+    <div class="relative max-w-md w-full bg-milk-card rounded-3xl p-4 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-milk-border">
+        <span id="receiptModalTitle" class="text-base font-bold text-milk-espresso">檢視照片</span>
+        <button onclick="closeReceiptModal()" class="w-9 h-9 rounded-full bg-milk-soft text-milk-espresso flex items-center justify-center text-base font-bold">✕</button>
       </div>
-      <img id="receiptModalImg" src="" alt="收據照片" class="w-full max-h-[72vh] object-contain rounded-xl bg-milk-soft" />
+      <img id="receiptModalImg" src="" alt="檢視圖片" class="w-full max-h-[72vh] object-contain rounded-2xl bg-milk-soft" />
     </div>
   </div>
 
@@ -96,22 +99,22 @@
   <div id="expenseModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center">
     <div class="w-full max-w-lg bg-milk-card rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border-t border-milk-border max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h3 id="expenseModalHeading" class="text-base font-bold text-milk-espresso">新增消費紀錄</h3>
-        <button onclick="closeExpenseModal()" class="w-8 h-8 rounded-full bg-milk-soft text-milk-espresso flex items-center justify-center text-sm font-bold">✕</button>
+        <h3 id="expenseModalHeading" class="text-lg font-bold text-milk-espresso">新增消費紀錄</h3>
+        <button onclick="closeExpenseModal()" class="w-9 h-9 rounded-full bg-milk-soft text-milk-espresso flex items-center justify-center text-base font-bold">✕</button>
       </div>
 
-      <form id="expenseForm" onsubmit="handleExpenseSubmit(event)" class="space-y-3.5">
+      <form id="expenseForm" onsubmit="handleExpenseSubmit(event)" class="space-y-4">
         <input type="hidden" id="expId" value="" />
 
         <div>
-          <label class="block text-xs font-semibold text-milk-mocha mb-1">消費項目</label>
-          <input type="text" id="expTitle" required placeholder="例如：Khao Soi Maesai 午餐" class="w-full px-3.5 py-2.5 rounded-xl bg-milk-bg border border-milk-border text-sm focus:outline-none focus:border-milk-mocha" />
+          <label class="block text-sm font-bold text-milk-mocha mb-1.5">消費項目</label>
+          <input type="text" id="expTitle" required placeholder="例如：Khao Soi Maesai 午餐" class="w-full px-3.5 py-2.5 rounded-xl bg-milk-bg border border-milk-border text-base focus:outline-none focus:border-milk-mocha" />
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-milk-mocha mb-1">分類</label>
-            <select id="expCategory" class="w-full px-3 py-2.5 rounded-xl bg-milk-bg border border-milk-border text-sm focus:outline-none focus:border-milk-mocha">
+            <label class="block text-sm font-bold text-milk-mocha mb-1.5">分類</label>
+            <select id="expCategory" class="w-full px-3 py-2.5 rounded-xl bg-milk-bg border border-milk-border text-sm font-medium focus:outline-none focus:border-milk-mocha">
               <option value="餐飲">🍜 餐飲咖啡</option>
               <option value="交通">🚕 交通 Grab</option>
               <option value="SPA">💆 SPA 按摩</option>
@@ -121,8 +124,8 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-milk-mocha mb-1">日期</label>
-            <select id="expDate" class="w-full px-3 py-2.5 rounded-xl bg-milk-bg border border-milk-border text-sm focus:outline-none focus:border-milk-mocha">
+            <label class="block text-sm font-bold text-milk-mocha mb-1.5">日期</label>
+            <select id="expDate" class="w-full px-3 py-2.5 rounded-xl bg-milk-bg border border-milk-border text-sm font-medium focus:outline-none focus:border-milk-mocha">
               <option value="2026-12-26">12/26 (六)</option>
               <option value="2026-12-27">12/27 (日)</option>
               <option value="2026-12-28">12/28 (一)</option>
@@ -135,66 +138,66 @@
 
         <!-- Currency Switcher & Amount -->
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-semibold text-milk-mocha">金額（統一結算為台幣 TWD）</label>
-            <div class="inline-flex rounded-lg bg-milk-soft p-0.5 border border-milk-border">
-              <button type="button" id="btnCurrTHB" onclick="setFormCurrency('THB')" class="px-2.5 py-0.5 text-xs font-bold rounded-md bg-milk-mocha text-white transition">THB 泰銖</button>
-              <button type="button" id="btnCurrTWD" onclick="setFormCurrency('TWD')" class="px-2.5 py-0.5 text-xs font-bold rounded-md text-milk-muted transition">TWD 台幣</button>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-sm font-bold text-milk-mocha">金額（統一結算為台幣）</label>
+            <div class="inline-flex rounded-xl bg-milk-soft p-0.5 border border-milk-border">
+              <button type="button" id="btnCurrTHB" onclick="setFormCurrency('THB')" class="px-3 py-1 text-xs font-bold rounded-lg bg-milk-mocha text-white transition">THB 泰銖</button>
+              <button type="button" id="btnCurrTWD" onclick="setFormCurrency('TWD')" class="px-3 py-1 text-xs font-bold rounded-lg text-milk-muted transition">TWD 台幣</button>
             </div>
           </div>
           <div class="relative">
-            <span id="currPrefix" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-milk-mocha">THB</span>
-            <input type="number" step="0.01" min="0" id="expAmount" required oninput="updateConvertedPreview()" placeholder="0" class="w-full pl-12 pr-3.5 py-2.5 rounded-xl bg-milk-bg border border-milk-border text-base font-bold focus:outline-none focus:border-milk-mocha" />
+            <span id="currPrefix" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-bold text-milk-mocha">THB</span>
+            <input type="number" step="0.01" min="0" id="expAmount" required oninput="updateConvertedPreview()" placeholder="0" class="w-full pl-14 pr-3.5 py-3 rounded-xl bg-milk-bg border border-milk-border text-lg font-bold focus:outline-none focus:border-milk-mocha" />
           </div>
-          <div id="convertedPreview" class="text-[11px] text-milk-muted mt-1">換算台幣：TWD 0（匯率 1 THB = 0.97 TWD）</div>
+          <div id="convertedPreview" class="text-xs text-milk-muted mt-1.5">換算台幣：TWD 0（匯率 1 THB = 0.97 TWD）</div>
         </div>
 
         <!-- Paid By -->
         <div>
-          <label class="block text-xs font-semibold text-milk-mocha mb-1">由誰先付錢</label>
-          <div class="grid grid-cols-3 gap-2" id="paidByGroup">
-            <button type="button" onclick="selectPaidBy('Susan')" data-member="Susan" class="paid-btn py-2 rounded-xl text-xs font-bold border border-milk-mocha bg-milk-mocha text-white">Susan</button>
-            <button type="button" onclick="selectPaidBy('Jei')" data-member="Jei" class="paid-btn py-2 rounded-xl text-xs font-bold border border-milk-border bg-milk-bg text-milk-espresso">Jei</button>
-            <button type="button" onclick="selectPaidBy('Perry')" data-member="Perry" class="paid-btn py-2 rounded-xl text-xs font-bold border border-milk-border bg-milk-bg text-milk-espresso">Perry</button>
+          <label class="block text-sm font-bold text-milk-mocha mb-1.5">由誰先付錢</label>
+          <div class="grid grid-cols-3 gap-2.5" id="paidByGroup">
+            <button type="button" onclick="selectPaidBy('Susan')" data-member="Susan" class="paid-btn py-2.5 rounded-xl text-sm font-bold border border-milk-mocha bg-milk-mocha text-white">Susan</button>
+            <button type="button" onclick="selectPaidBy('Jei')" data-member="Jei" class="paid-btn py-2.5 rounded-xl text-sm font-bold border border-milk-border bg-milk-bg text-milk-espresso">Jei</button>
+            <button type="button" onclick="selectPaidBy('Perry')" data-member="Perry" class="paid-btn py-2.5 rounded-xl text-sm font-bold border border-milk-border bg-milk-bg text-milk-espresso">Perry</button>
           </div>
         </div>
 
         <!-- Split Between -->
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-semibold text-milk-mocha">參與分攤人員（可複選）</label>
-            <button type="button" onclick="selectAllSplit()" class="text-[11px] font-semibold text-milk-accent underline">全選三人</button>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-sm font-bold text-milk-mocha">參與分攤人員（可複選）</label>
+            <button type="button" onclick="selectAllSplit()" class="text-xs font-bold text-milk-accent underline">全選三人</button>
           </div>
-          <div class="grid grid-cols-3 gap-2" id="splitGroup">
-            <button type="button" onclick="toggleSplitMember('Susan')" data-member="Susan" class="split-btn py-2 rounded-xl text-xs font-bold border border-milk-mocha bg-milk-soft text-milk-espresso">✓ Susan</button>
-            <button type="button" onclick="toggleSplitMember('Jei')" data-member="Jei" class="split-btn py-2 rounded-xl text-xs font-bold border border-milk-mocha bg-milk-soft text-milk-espresso">✓ Jei</button>
-            <button type="button" onclick="toggleSplitMember('Perry')" data-member="Perry" class="split-btn py-2 rounded-xl text-xs font-bold border border-milk-mocha bg-milk-soft text-milk-espresso">✓ Perry</button>
+          <div class="grid grid-cols-3 gap-2.5" id="splitGroup">
+            <button type="button" onclick="toggleSplitMember('Susan')" data-member="Susan" class="split-btn py-2.5 rounded-xl text-sm font-bold border border-milk-mocha bg-milk-soft text-milk-espresso">✓ Susan</button>
+            <button type="button" onclick="toggleSplitMember('Jei')" data-member="Jei" class="split-btn py-2.5 rounded-xl text-sm font-bold border border-milk-mocha bg-milk-soft text-milk-espresso">✓ Jei</button>
+            <button type="button" onclick="toggleSplitMember('Perry')" data-member="Perry" class="split-btn py-2.5 rounded-xl text-sm font-bold border border-milk-mocha bg-milk-soft text-milk-espresso">✓ Perry</button>
           </div>
         </div>
 
         <!-- Note -->
         <div>
-          <label class="block text-xs font-semibold text-milk-mocha mb-1">備註（選填）</label>
-          <input type="text" id="expNote" placeholder="補充說明..." class="w-full px-3.5 py-2 rounded-xl bg-milk-bg border border-milk-border text-xs focus:outline-none focus:border-milk-mocha" />
+          <label class="block text-sm font-bold text-milk-mocha mb-1.5">備註（選填）</label>
+          <input type="text" id="expNote" placeholder="補充說明..." class="w-full px-3.5 py-2.5 rounded-xl bg-milk-bg border border-milk-border text-sm focus:outline-none focus:border-milk-mocha" />
         </div>
 
         <!-- Receipt Photo Upload with Canvas Compression -->
         <div>
-          <label class="block text-xs font-semibold text-milk-mocha mb-1">單張收據拍照 / 上傳（自動壓縮同步）</label>
+          <label class="block text-sm font-bold text-milk-mocha mb-1.5">單張收據拍照 / 上傳（自動壓縮同步）</label>
           <div class="flex items-center gap-2">
-            <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-dashed border-milk-latte bg-milk-bg text-xs font-semibold text-milk-mocha hover:bg-milk-soft/60 transition">
+            <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 py-3 px-3.5 rounded-xl border border-dashed border-milk-latte bg-milk-bg text-sm font-bold text-milk-mocha hover:bg-milk-soft/60 transition">
               <span>📷 拍照或選擇收據照片</span>
               <input type="file" id="expReceiptInput" accept="image/*" class="hidden" onchange="handleReceiptFile(event)" />
             </label>
-            <button type="button" id="btnRemoveReceipt" onclick="clearReceiptPreview()" class="hidden px-3 py-2.5 rounded-xl bg-red-50 text-red-600 text-xs font-semibold border border-red-200">移除</button>
+            <button type="button" id="btnRemoveReceipt" onclick="clearReceiptPreview()" class="hidden px-3.5 py-3 rounded-xl bg-red-50 text-red-600 text-xs font-bold border border-red-200">移除</button>
           </div>
-          <div id="receiptPreviewBox" class="hidden mt-2 relative">
-            <img id="receiptPreviewImg" src="" class="w-full h-32 object-cover rounded-xl border border-milk-border" />
-            <span id="receiptSizeTag" class="absolute bottom-2 right-2 bg-black/65 text-white text-[10px] px-2 py-0.5 rounded-full"></span>
+          <div id="receiptPreviewBox" class="hidden mt-2.5 relative">
+            <img id="receiptPreviewImg" src="" class="w-full h-36 object-cover rounded-xl border border-milk-border" />
+            <span id="receiptSizeTag" class="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2.5 py-0.5 rounded-full"></span>
           </div>
         </div>
 
-        <button type="submit" id="btnSaveExpense" class="w-full py-3 rounded-2xl bg-milk-espresso text-white font-bold text-sm shadow-md active:scale-[0.99] transition">
+        <button type="submit" id="btnSaveExpense" class="w-full py-3.5 rounded-2xl bg-milk-espresso text-white font-bold text-base shadow-md active:scale-[0.99] transition">
           儲存並同步至雲端
         </button>
       </form>
@@ -203,30 +206,30 @@
 
   <!-- Bottom 6-Tab Navigation -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-milk-card/95 backdrop-blur-md border-t border-milk-border nav-safe">
-    <div class="max-w-lg mx-auto grid grid-cols-6 h-16">
+    <div class="max-w-lg mx-auto grid grid-cols-6 h-[4.25rem]">
       <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-milk-mocha font-bold">
-        <span class="text-base">🗓️</span>
-        <span class="text-[10px]">每日行程</span>
+        <span class="text-lg">🗓️</span>
+        <span class="text-[11px]">每日行程</span>
       </button>
       <button onclick="switchTab('spa')" data-tab="spa" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-milk-muted">
-        <span class="text-base">💆</span>
-        <span class="text-[10px]">SPA</span>
+        <span class="text-lg">💆</span>
+        <span class="text-[11px]">SPA</span>
       </button>
       <button onclick="switchTab('hotel')" data-tab="hotel" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-milk-muted">
-        <span class="text-base">🏨</span>
-        <span class="text-[10px]">住宿</span>
+        <span class="text-lg">🏨</span>
+        <span class="text-[11px]">住宿</span>
       </button>
       <button onclick="switchTab('checklist')" data-tab="checklist" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-milk-muted">
-        <span class="text-base">🧳</span>
-        <span class="text-[10px]">行李清單</span>
+        <span class="text-lg">🧳</span>
+        <span class="text-[11px]">行李清單</span>
       </button>
       <button onclick="switchTab('expense')" data-tab="expense" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-milk-muted">
-        <span class="text-base">💰</span>
-        <span class="text-[10px]">智慧記帳</span>
+        <span class="text-lg">💰</span>
+        <span class="text-[11px]">智慧記帳</span>
       </button>
       <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-milk-muted">
-        <span class="text-base">📅</span>
-        <span class="text-[10px]">月曆總覽</span>
+        <span class="text-lg">📅</span>
+        <span class="text-[11px]">月曆總覽</span>
       </button>
     </div>
   </nav>
@@ -242,7 +245,107 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    // Structured Trip Data (No sensitive PNR/Ticket numbers)
+    // Curated Stable Aesthetic Photos (Scheme A: reliable Unsplash CDN + Google Maps album jump)
+    const PHOTO_BANK = {
+      thaiTea: [
+        "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=640&q=80"
+      ],
+      nimmanDinner: [
+        "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=640&q=80"
+      ],
+      baristroCafe: [
+        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=640&q=80"
+      ],
+      jingJaiMarket: [
+        "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=640&q=80"
+      ],
+      khaoSoi: [
+        "https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=640&q=80"
+      ],
+      sundayNightMarket: [
+        "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=640&q=80"
+      ],
+      klayBrunch: [
+        "https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=640&q=80"
+      ],
+      oneNimman: [
+        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?auto=format&fit=crop&w=640&q=80"
+      ],
+      kiewKaiKa: [
+        "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=640&q=80"
+      ],
+      kalmYoga: [
+        "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=640&q=80"
+      ],
+      oldTownDinner: [
+        "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=640&q=80"
+      ],
+      plutoCafe: [
+        "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=640&q=80"
+      ],
+      baanKangWat: [
+        "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=640&q=80"
+      ],
+      yookSamai: [
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=640&q=80"
+      ],
+      ekachan: [
+        "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=640&q=80"
+      ],
+      akhaAma: [
+        "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=640&q=80"
+      ],
+      changMoi: [
+        "https://images.unsplash.com/photo-1555529771-835f59fc5efe?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?auto=format&fit=crop&w=640&q=80"
+      ],
+      kaprao: [
+        "https://images.unsplash.com/photo-1562565652-a0d8f0c59eb4?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=640&q=80"
+      ],
+      nengPork: [
+        "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=640&q=80"
+      ],
+      jazzBar: [
+        "https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=640&q=80"
+      ],
+      spaThai: [
+        "https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=640&q=80"
+      ],
+      spaVilla: [
+        "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=640&q=80"
+      ],
+      spaAroma: [
+        "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&fit=crop&w=640&q=80"
+      ],
+      hotelRoom: [
+        "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=640&q=80",
+        "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=640&q=80"
+      ]
+    };
+
+    // Structured Trip Data (Updated with confirmed 12/29 Ekachan & 12/30 Neng Roasted Pork bookings)
     const TRIP_DATA = {
       tripMeta: {
         title: "清邁跨年 Chill 慢旅",
@@ -265,7 +368,7 @@
         totalTWD: 27832,
         paidBy: "Perry",
         area: "尼曼區 Nimman",
-        address: "Nimmanhaemin Rd, Suthep, Mueang Chiang Mai District, Chiang Mai 50200",
+        photos: PHOTO_BANK.hotelRoom,
         mapUrl: "https://www.google.com/maps/search/?api=1&query=The+Tribe+Nimman+Boutique+Hotel+Chiang+Mai"
       },
       initialExpenses: [
@@ -299,7 +402,7 @@
         { id: "chk_2", category: "行前行政", task: "購買泰國上網卡 / eSIM（清邁機場櫃台、當地 7-11 或出發前購買皆可）" },
         { id: "chk_3", category: "行前行政", task: "投保旅遊平安險＋旅遊不便險" },
         { id: "chk_4", category: "預訂提醒", task: "預約 12/28 17:00 Kalm Village 頌缽瑜珈課程 (600 THB)" },
-        { id: "chk_5", category: "預訂提醒", task: "提前預訂熱門餐廳（Ekachan、Neng Roasted Pork、Baan Landai、Kiew Kai Ka、Huen Muan Jai）" },
+        { id: "chk_5", category: "預訂提醒", task: "提前預訂其餘熱門餐廳（Baan Landai、Kiew Kai Ka、Huen Muan Jai）" },
         { id: "chk_6", category: "預訂提醒", task: "提前預訂每日 SPA 療程（Hatthasin、DeepSense、Oasis Spa、Let's Relax）" },
         { id: "chk_7", category: "行李衣物", task: "護照正本（效期 6 個月以上）＋ 機票/飯店英文憑證影本" },
         { id: "chk_8", category: "行李衣物", task: "日夜溫差外套（白天 28°C 短袖／早晚 15°C 薄外套、披肩）" },
@@ -314,6 +417,7 @@
           tags: ["#必去首選", "#泰式按摩", "#身體加壓", "#建議提前預訂"],
           priceRange: "400 - 900 THB (約 388 - 873 TWD)",
           note: "師傅手法極具口碑的專業養生按摩，跨年期間極易客滿，務必提前預約。",
+          photos: PHOTO_BANK.spaThai,
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Hatthasin+massage+for+health+Chiang+Mai"
         },
         {
@@ -323,6 +427,7 @@
           tags: ["#森林系質感", "#精油", "#步行可達", "#建議提前預訂"],
           priceRange: "700 - 1,800 THB (約 679 - 1,746 TWD)",
           note: "位於尼曼 9 巷內，環境清幽有質感，適合逛街後就近放鬆。",
+          photos: PHOTO_BANK.spaAroma,
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Muse+Forestias+Massage+and+Spa+Nimman+9+Chiang+Mai"
         },
         {
@@ -332,6 +437,7 @@
           tags: ["#友人推薦", "#泰式", "#身體加壓", "#建議提前預訂"],
           priceRange: "450 - 1,200 THB (約 437 - 1,164 TWD)",
           note: "友人大力推薦，位置緊鄰週日夜市尾端與帕辛寺，逛完夜市安排非常順路。",
+          photos: PHOTO_BANK.spaThai,
           mapUrl: "https://www.google.com/maps/search/?api=1&query=DeepSense+Massage+Pra+Singh+Chiang+Mai"
         },
         {
@@ -341,6 +447,7 @@
           tags: ["#蘭納庭園Villa", "#精油", "#草藥球", "#建議提前預訂"],
           priceRange: "2,200 - 4,500 THB (約 2,134 - 4,365 TWD)",
           note: "清邁頂級蘭納風格 Villa SPA，獨立包廂與熱草藥球療程極具儀式感。",
+          photos: PHOTO_BANK.spaVilla,
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Oasis+Spa+Lanna+Wat+Prasing+Chiang+Mai"
         },
         {
@@ -350,6 +457,7 @@
           tags: ["#泰式", "#草藥球", "#芒果糯米飯", "#建議提前預訂"],
           priceRange: "700 - 2,000 THB (約 679 - 1,940 TWD)",
           note: "泰國知名連鎖品牌，療程結束附贈招牌芒果糯米飯，地點就在 One Nimman 內。",
+          photos: PHOTO_BANK.spaVilla,
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Let's+Relax+Spa+One+Nimman+Chiang+Mai"
         },
         {
@@ -359,6 +467,7 @@
           tags: ["#身體加壓", "#精油", "#高評價", "#建議提前預訂"],
           priceRange: "600 - 1,600 THB (約 582 - 1,552 TWD)",
           note: "尼曼區高評價質感 SPA，提供客製化力道調整與精油芳療。",
+          photos: PHOTO_BANK.spaAroma,
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Cloud+9+Massage+Spa+Chiang+Mai"
         },
         {
@@ -368,6 +477,7 @@
           tags: ["#泰式", "#足部肩頸", "#高CP值"],
           priceRange: "300 - 600 THB (約 291 - 582 TWD)",
           note: "平價舒適的快速放鬆選擇，適合臨時走累想按腳的空檔。",
+          photos: PHOTO_BANK.spaThai,
           mapUrl: "https://www.google.com/maps/search/?api=1&query=Relax+Express+Massage+Chiang+Mai"
         }
       ],
@@ -379,6 +489,7 @@
           shortTitle: "抵達與尼曼會合",
           theme: "Susan 尼曼悠閒首探 ➔ 三人飯店會合與首波泰式按摩",
           weather: "晴朗微涼 16°C–27°C｜白天短袖配薄長褲，傍晚後加薄外套",
+          summaryBadges: ["🕙 10:25 抵達", "📍 尼曼區 Nimman", "🐢 步調 Chill", "⚠️ 晚餐/SPA 建議預訂"],
           items: [
             {
               time: "10:25",
@@ -400,6 +511,7 @@
               subtitle: "尼曼 9 巷打卡泰奶與精品咖啡，順遊尼曼設計小店",
               budgetTHB: 150,
               budgetTWD: 146,
+              photos: PHOTO_BANK.thaiTea,
               note: "14:00 後可回飯店辦理正式入住；午後可在尼曼巷弄散步（備選下午茶：Groon Bread & Brunch Cafe 或 Morestto）。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=CHARLIE+THAI+TEA+x+KAME+KAFE+Nimman+Soi9"
             },
@@ -423,6 +535,7 @@
               subtitle: "會合後就近享用泰北美味，步行或 Grab 5 分鐘內可達",
               budgetTHB: 600,
               budgetTWD: 582,
+              photos: PHOTO_BANK.nimmanDinner,
               options: [
                 {
                   name: "1. KubKao' KubPla Nimman",
@@ -471,6 +584,7 @@
           shortTitle: "真心市集＆週日夜市",
           theme: "週末限定文創市集 ➔ 泰北咖哩麵 ➔ 古城週日夜市",
           weather: "晴時多雲 15°C–28°C｜市集遮蔭處涼爽，晚上逛夜市建議穿舒適好走的鞋",
+          summaryBadges: ["🕥 10:30 出門", "📍 市集區 / 古城", "🎪 週末限定市集", "⚠️ SPA 建議預訂"],
           items: [
             {
               time: "10:30",
@@ -479,6 +593,7 @@
               subtitle: "真心市集入口處極簡清水模咖啡廳，開啟週日慢活早晨",
               budgetTHB: 160,
               budgetTWD: 155,
+              photos: PHOTO_BANK.baristroCafe,
               transportOptions: ["飯店出發搭乘 Grab 約 15 分鐘，預估 110–140 THB (約 107–136 TWD)"],
               mapUrl: "https://www.google.com/maps/search/?api=1&query=The+Baristro+at+Jingjai+Market+Chiang+Mai"
             },
@@ -489,6 +604,7 @@
               subtitle: "週日限定農夫與原創設計市集，必逛手作服飾、藤編與生活選物",
               budgetTHB: 800,
               budgetTWD: 776,
+              photos: PHOTO_BANK.jingJaiMarket,
               note: "真心市集週末僅營業至下午 14:00 左右，建議中午前逛完最精彩；別忘了順訪市集旁的 yogigohome。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Jing+Jai+Market+Chiang+Mai"
             },
@@ -499,6 +615,7 @@
               subtitle: "米其林必比登推薦名店，濃郁椰香咖哩雞腿麵與牛肉麵",
               budgetTHB: 150,
               budgetTWD: 146,
+              photos: PHOTO_BANK.khaoSoi,
               note: "營業至 16:00，需現場抽號碼牌排隊（翻桌極快）；備選傳統早餐點心：Gopuek Godum Chiangmai。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Khao+Soi+Maesai+Chiang+Mai"
             },
@@ -509,6 +626,7 @@
               subtitle: "從塔佩門一路延伸至帕辛寺，清邁規模最大的週末藝術手作夜市",
               budgetTHB: 500,
               budgetTWD: 485,
+              photos: PHOTO_BANK.sundayNightMarket,
               note: "沿途滿滿泰北小吃、現場街頭音樂與原創設計攤位；若想坐下吃正餐，可先預約古城內的 Huen Muan Jai。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Tha+Phae+Gate+Sunday+Walking+Street+Chiang+Mai"
             }
@@ -539,6 +657,7 @@
           shortTitle: "尼曼設計巡禮＆頌缽瑜珈",
           theme: "尼曼設計師品牌掃貨 ➔ 古城頌缽瑜珈 ➔ 古城/河畔精選晚餐",
           weather: "晴朗舒適 16°C–28°C｜傍晚參加瑜珈請攜帶瑜珈服與保暖外罩",
+          summaryBadges: ["🕥 10:30 出門", "📍 尼曼 / 古城區", "🧘 17:00 頌缽瑜珈", "⚠️ 瑜珈/晚餐建議預訂"],
           items: [
             {
               time: "10:30",
@@ -547,6 +666,7 @@
               subtitle: "尼曼區純白設計感早午餐（KLĀY cafe）或清爽優格健康碗（Air's Kitchen）",
               budgetTHB: 300,
               budgetTWD: 291,
+              photos: PHOTO_BANK.klayBrunch,
               mapUrl: "https://www.google.com/maps/search/?api=1&query=KLAY+cafe+Nimman+Chiang+Mai"
             },
             {
@@ -556,6 +676,7 @@
               subtitle: "步行串聯 5 間必逛設計品牌，一站式購齊泰國質感好物",
               budgetTHB: 2500,
               budgetTWD: 2425,
+              photos: PHOTO_BANK.oneNimman,
               note: "必逛清單：1. Chan 編織鞋 ➔ 2. sliptosleep 質感睡衣 ➔ 3. PLAYWORKS SHOP&CAFE ➔ 4. Marmoris Onenimman ➔ 5. Oab.Studio Flagship store。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=One+Nimman+Chiang+Mai"
             },
@@ -566,6 +687,7 @@
               subtitle: "連續多年米其林必比登推薦，綠意玻璃屋內的精緻泰式家常菜",
               budgetTHB: 550,
               budgetTWD: 534,
+              photos: PHOTO_BANK.kiewKaiKa,
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Kiew+Kai+Ka+One+Nimman+Chiang+Mai"
             },
             {
@@ -575,6 +697,7 @@
               subtitle: "POWER YOGA & SOUND BATH by Kru Ta (17:00–18:30, 90 mins)",
               budgetTHB: 600,
               budgetTWD: 582,
+              photos: PHOTO_BANK.kalmYoga,
               note: "⚠️ 尚未預約，建議提前聯繫 Kalm Village 預約名額！16:30 需從尼曼搭 Grab 前往古城區（車程約 12 分鐘）。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Kalm+Village+Chiang+Mai"
             },
@@ -585,6 +708,7 @@
               subtitle: "瑜珈結束後位於古城區，直接順路享用高評價預約制餐廳",
               budgetTHB: 900,
               budgetTWD: 873,
+              photos: PHOTO_BANK.oldTownDinner,
               options: [
                 {
                   name: "1. Baan Landai Fine Thai Cuisine",
@@ -630,9 +754,10 @@
           day: 4,
           date: "2026-12-29",
           weekday: "週二",
-          shortTitle: "Baan Kang Wat 藝術村",
-          theme: "森林職人藝術聚落 ➔ 河畔必吃少數民族料理與脆皮烤豬",
+          shortTitle: "藝術村＆Ekachan 晚餐",
+          theme: "森林職人藝術聚落 ➔ 19:00 Ekachan 河畔慢食晚餐（已訂位）",
           weather: "晴朗微風 15°C–27°C｜藝術村樹蔭多且靠山腳，早晚較涼建議帶薄外套",
+          summaryBadges: ["🕥 10:30 出門", "📍 素帖山腳 / 河畔", "✅ 19:00 Ekachan 已訂位", "🎨 職人藝術村"],
           items: [
             {
               time: "10:30",
@@ -641,6 +766,7 @@
               subtitle: "前往藝術村前先喝杯精品手沖，或打卡太空黑洞主題咖啡廳 PLUTO",
               budgetTHB: 180,
               budgetTWD: 175,
+              photos: PHOTO_BANK.plutoCafe,
               transportOptions: ["尼曼出發搭 Grab 往素帖山腳約 15 分鐘，預估 100–130 THB (約 97–126 TWD)"],
               mapUrl: "https://www.google.com/maps/search/?api=1&query=PLUTO+cafe+Chiang+Mai"
             },
@@ -651,6 +777,7 @@
               subtitle: "清邁最美森林系職人聚落，逛陶藝工坊、金工飾品、手繪明信片與咖啡小店",
               budgetTHB: 600,
               budgetTWD: 582,
+              photos: PHOTO_BANK.baanKangWat,
               note: "建築充滿木造與綠植美學，非常適合拍照與挑選獨一無二的伴手禮。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Baan+Kang+Wat+Chiang+Mai"
             },
@@ -661,29 +788,20 @@
               subtitle: "藝術村周邊高評價泰式料理，口味道地、環境舒適",
               budgetTHB: 300,
               budgetTWD: 291,
+              photos: PHOTO_BANK.yookSamai,
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Yook+Samai+Chiang+Mai"
             },
             {
-              time: "18:30",
-              type: "food_choice",
-              title: "晚餐：必去清單二選一（建議提前預訂）",
-              subtitle: "兩家皆為必去清單，可安排今天吃一家、明天晚上吃另一家",
-              budgetTHB: 800,
-              budgetTWD: 776,
-              options: [
-                {
-                  name: "1. Ekachan The Wisdom of Ethnic Thai Cuisine",
-                  tag: "河畔慢食｜必去｜建議提前預訂",
-                  desc: "濱河畔的慢食哲學餐廳，重現泰國各地少數民族失傳古法料理，質感極高。",
-                  mapUrl: "https://www.google.com/maps/search/?api=1&query=Ekachan+The+Wisdom+of+Ethnic+Thai+Cuisine+Chiang+Mai"
-                },
-                {
-                  name: "2. Neng Roasted Pork",
-                  tag: "脆皮烤豬名店｜必去｜建議提前預訂",
-                  desc: "大陶甕炭火現烤脆皮豬，外皮酥脆咔滋作響、肉汁飽滿，搭配青木瓜沙拉絕配。",
-                  mapUrl: "https://www.google.com/maps/search/?api=1&query=Neng+Roasted+Pork+Chiang+Mai"
-                }
-              ]
+              time: "19:00",
+              type: "food_booked",
+              bookingBadge: "✅ 已確認訂位 · 3 位 · Balcony 陽台區",
+              title: "晚餐：Ekachan The Wisdom of Ethnic Thai Cuisine",
+              subtitle: "濱河畔慢食哲學少數民族泰菜（預約時段 19:00｜Balcony 座位區）",
+              budgetTHB: 900,
+              budgetTWD: 873,
+              photos: PHOTO_BANK.ekachan,
+              note: "已完成 TableCheck 線上訂位（3 人），請準時於 19:00 前抵達河畔餐廳。",
+              mapUrl: "https://www.google.com/maps/search/?api=1&query=Ekachan+The+Wisdom+of+Ethnic+Thai+Cuisine+Chiang+Mai"
             },
             {
               time: "21:00",
@@ -692,6 +810,7 @@
               subtitle: "享受清邁慵懶的現場音樂與微醺夜生活",
               budgetTHB: 400,
               budgetTWD: 388,
+              photos: PHOTO_BANK.jazzBar,
               mapUrl: "https://www.google.com/maps/search/?api=1&query=MaHoRee+city+of+music+Chiang+Mai"
             }
           ],
@@ -718,9 +837,10 @@
           day: 5,
           date: "2026-12-30",
           weekday: "週三",
-          shortTitle: "長美設計街＆爵士夜",
-          theme: "長美老街香氛選物巡禮 ➔ 打拋豬名店 ➔ 北門爵士酒吧之夜",
+          shortTitle: "長美街＆脆皮烤豬",
+          theme: "長美老街香氛選物巡禮 ➔ 19:00 Neng 脆皮烤豬（已訂位）➔ 北門爵士夜",
           weather: "晴朗涼爽 15°C–27°C｜晚上在北門戶外聽爵士樂，務必穿保暖外套",
+          summaryBadges: ["🕥 10:30 出門", "📍 長美區 / 古城北門", "✅ 19:00 Neng 烤豬已訂位", "🎷 20:30 爵士酒吧"],
           items: [
             {
               time: "10:30",
@@ -729,6 +849,7 @@
               subtitle: "泰北少數民族永續咖啡品牌旗艦店，空間設計感十足",
               budgetTHB: 150,
               budgetTWD: 146,
+              photos: PHOTO_BANK.akhaAma,
               transportOptions: ["尼曼搭 Grab 至長美區約 15 分鐘，預估 110–140 THB (約 107–136 TWD)"],
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Akha+Ama+Coffee+The+New+Original+Chiang+Mai"
             },
@@ -739,6 +860,7 @@
               subtitle: "niap.cnx Changmoi ➔ Akaliko design shop ➔ Rivers & Roads ➔ 藤編一條街",
               budgetTHB: 1500,
               budgetTWD: 1455,
+              photos: PHOTO_BANK.changMoi,
               note: "這幾家全部集中在長美路 (Chang Moi) 與塔佩路周邊步行圈：Akaliko 必買天然香氛，Rivers & Roads 充滿清邁獨立文創。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Akaliko+design+shop+Chiang+Mai"
             },
@@ -749,16 +871,20 @@
               subtitle: "乾爽焦香的泰式炒打拋配半熟炸鴨蛋，備選：Jaan Joor 家常泰菜",
               budgetTHB: 180,
               budgetTWD: 175,
+              photos: PHOTO_BANK.kaprao,
               note: "午後若想喝下午茶，可選 Artisan sourdough by apple fahey 或回尼曼區喝世界拉花冠軍 Roast8ry Coffee Lab。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Kaprao+Nueanuea+Chang+Moi+Chiang+Mai"
             },
             {
-              time: "18:30",
-              type: "food",
-              title: "晚餐：Neng Roasted Pork 或 Ekachan（建議提前預訂）",
-              subtitle: "補齊 Day 4 未吃到的另一家必去清單餐廳，完美收官清邁美食巡禮",
-              budgetTHB: 800,
-              budgetTWD: 776,
+              time: "19:00",
+              type: "food_booked",
+              bookingBadge: "✅ 已確認訂位 · 3 位 · 晚間 19:00",
+              title: "晚餐：Neng Roasted Pork（必吃脆皮烤豬名店）",
+              subtitle: "大陶甕炭火現烤脆皮豬，外皮酥脆咔滋作響、肉汁飽滿",
+              budgetTHB: 650,
+              budgetTWD: 631,
+              photos: PHOTO_BANK.nengPork,
+              note: "已完成訂位（3 人，19:00），餐後散步或搭 Grab 5 分鐘即可前往北門聽爵士樂。",
               mapUrl: "https://www.google.com/maps/search/?api=1&query=Neng+Roasted+Pork+Chiang+Mai"
             },
             {
@@ -768,6 +894,7 @@
               subtitle: "清邁靈魂地標現場爵士酒吧，氣氛自由熱情，建議 20:30 前到場卡位",
               budgetTHB: 350,
               budgetTWD: 340,
+              photos: PHOTO_BANK.jazzBar,
               mapUrl: "https://www.google.com/maps/search/?api=1&query=The+North+Gate+Jazz+Co-Op+Chiang+Mai"
             }
           ],
@@ -797,6 +924,7 @@
           shortTitle: "賦歸返回台北",
           theme: "退房前往清邁機場 ➔ 搭機返回温暖的家",
           weather: "清晨涼爽 15°C–22°C｜搭機建議洋蔥式穿法，方便應對機上空調與台北氣溫",
+          summaryBadges: ["🕘 09:00 退房出發", "✈️ 11:25 CI852 返台", "🥐 無早餐行程"],
           items: [
             {
               time: "08:45",
@@ -888,8 +1016,8 @@
       const el = document.getElementById('syncStatus');
       if (!el) return;
       el.innerHTML = connected
-        ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>三人即時同步`
-        : `<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>離線模式`;
+        ? `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>三人即時同步`
+        : `<span class="w-2 h-2 rounded-full bg-red-400"></span>離線模式`;
     }
 
     // Helper: Currency Format
@@ -904,12 +1032,44 @@
         cafe: { label: '☕ 晨間咖啡', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
         food: { label: '🍜 精選美食', cls: 'bg-orange-50 text-orange-700 border-orange-200' },
         food_choice: { label: '🍽️ 餐廳 3選1', cls: 'bg-rose-50 text-rose-700 border-rose-200' },
+        food_booked: { label: '👑 已確認訂位', cls: 'bg-milk-sageBg text-milk-sage border-milk-sageBorder' },
         spot: { label: '✨ 逛街體驗', cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
         hotel: { label: '🏨 住宿', cls: 'bg-stone-100 text-stone-700 border-stone-200' },
         transport: { label: '🚕 交通移動', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' }
       };
       return map[type] || { label: '📍 行程', cls: 'bg-milk-soft text-milk-mocha border-milk-border' };
     }
+
+    // Helper: Photo Gallery Strip (Scheme A: 2 side-by-side photos + Google Maps real photos button)
+    function renderPhotoStrip(photos, title, mapUrl) {
+      if (!photos || photos.length === 0) return '';
+      const imgsHtml = photos.slice(0, 2).map((src, idx) => `
+        <div class="relative overflow-hidden rounded-xl bg-milk-soft aspect-[4/3] group cursor-pointer" onclick="openPhotoLightbox('${src}', '${title.replace(/'/g, "\'")}')">
+          <img src="${src}" alt="${title} 氛圍圖 ${idx + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+        </div>
+      `).join('');
+
+      return `
+        <div class="mt-3">
+          <div class="grid grid-cols-2 gap-2">
+            ${imgsHtml}
+          </div>
+          ${mapUrl ? `
+            <div class="mt-1.5 flex justify-end">
+              <a href="${mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-milk-mocha hover:text-milk-espresso underline underline-offset-2">
+                <span>📷 前往 Google Maps 看更多實拍</span>
+              </a>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    window.openPhotoLightbox = function(src, title) {
+      document.getElementById('receiptModalTitle').textContent = title;
+      document.getElementById('receiptModalImg').src = src;
+      document.getElementById('receiptModal').classList.remove('hidden');
+    };
 
     // Tab Switching
     window.switchTab = function(tab) {
@@ -950,64 +1110,85 @@
       const dayObj = TRIP_DATA.days.find(d => d.day === state.selectedDay) || TRIP_DATA.days[0];
       const dayPills = TRIP_DATA.days.map(d => {
         const active = d.day === state.selectedDay;
+        const hasBooking = d.items.some(i => i.type === 'food_booked');
         return `
-          <button onclick="selectDay(${d.day})" class="shrink-0 px-3.5 py-2 rounded-2xl border transition text-left ${active ? 'bg-milk-espresso text-white border-milk-espresso shadow-sm' : 'bg-milk-card text-milk-espresso border-milk-border'}">
-            <div class="text-[10px] opacity-80">Day ${d.day} · ${d.weekday}</div>
-            <div class="text-xs font-bold">${d.date.slice(5)}</div>
+          <button onclick="selectDay(${d.day})" class="relative shrink-0 px-4 py-2.5 rounded-2xl border transition text-left ${active ? 'bg-milk-espresso text-white border-milk-espresso shadow-sm' : 'bg-milk-card text-milk-espresso border-milk-border'}">
+            ${hasBooking ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-milk-bg"></span>` : ''}
+            <div class="text-xs opacity-85 font-medium">Day ${d.day} · ${d.weekday}</div>
+            <div class="text-sm font-bold">${d.date.slice(5)}</div>
           </button>
+        `;
+      }).join('');
+
+      const summaryBadgesHtml = (dayObj.summaryBadges || []).map(b => {
+        const isConfirmed = b.startsWith('✅');
+        return `
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${isConfirmed ? 'bg-milk-sageBg text-milk-sage border-milk-sageBorder' : 'bg-milk-bg text-milk-espresso border-milk-border'}">
+            ${b}
+          </span>
         `;
       }).join('');
 
       const timelineHtml = dayObj.items.map(item => {
         const badge = getTypeBadge(item.type);
+        const isBooked = item.type === 'food_booked';
         const budgetStr = item.budgetTHB > 0
-          ? `<span class="text-[11px] font-semibold text-milk-mocha bg-milk-soft px-2 py-0.5 rounded-full">預估 ${item.budgetTHB} THB (約 ${item.budgetTWD} TWD)</span>`
+          ? `<span class="text-xs font-bold text-milk-mocha bg-milk-soft px-2.5 py-1 rounded-full">預估 ${item.budgetTHB} THB (約 ${item.budgetTWD} TWD)</span>`
           : '';
 
+        const bookingBannerHtml = isBooked && item.bookingBadge ? `
+          <div class="mb-2.5 px-3 py-2 rounded-xl bg-milk-sage text-white text-xs font-bold flex items-center justify-between shadow-2xs">
+            <span>${item.bookingBadge}</span>
+            <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-full">VIP 保留席</span>
+          </div>
+        ` : '';
+
         const transportHtml = item.transportOptions ? `
-          <div class="mt-2.5 p-2.5 rounded-xl bg-milk-bg border border-milk-border/80 space-y-1">
-            <div class="text-[11px] font-bold text-milk-mocha">🚕 交通方案參考：</div>
+          <div class="mt-3 p-3 rounded-xl bg-milk-bg border border-milk-border/80 space-y-1.5">
+            <div class="text-xs font-bold text-milk-mocha">🚕 交通方案參考：</div>
             ${item.transportOptions.map(t => `<div class="text-xs text-milk-espresso leading-relaxed">• ${t}</div>`).join('')}
           </div>
         ` : '';
 
         const optionsHtml = item.options ? `
-          <div class="mt-3 space-y-2">
+          <div class="mt-3 space-y-2.5">
             ${item.options.map(opt => `
               <div class="p-3 rounded-xl bg-milk-bg border border-milk-border">
                 <div class="flex items-start justify-between gap-2">
                   <div>
-                    <div class="text-xs font-bold text-milk-espresso">${opt.name}</div>
-                    <span class="inline-block mt-0.5 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-milk-soft text-milk-mocha">${opt.tag}</span>
+                    <div class="text-sm font-bold text-milk-espresso">${opt.name}</div>
+                    <span class="inline-block mt-1 text-xs font-semibold px-2 py-0.5 rounded-md bg-milk-soft text-milk-mocha">${opt.tag}</span>
                   </div>
-                  <a href="${opt.mapUrl}" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-milk-card border border-milk-border text-[11px] font-bold text-milk-mocha shadow-2xs active:scale-95">導航 ↗</a>
+                  <a href="${opt.mapUrl}" target="_blank" rel="noopener" class="shrink-0 px-3 py-1.5 rounded-xl bg-milk-card border border-milk-border text-xs font-bold text-milk-mocha shadow-2xs active:scale-95">導航 ↗</a>
                 </div>
-                <p class="text-xs text-milk-muted mt-1.5 leading-relaxed">${opt.desc}</p>
+                <p class="text-xs text-milk-muted mt-2 leading-relaxed">${opt.desc}</p>
               </div>
             `).join('')}
           </div>
         ` : '';
 
         const navBtn = item.mapUrl ? `
-          <a href="${item.mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-milk-mocha bg-milk-soft hover:bg-milk-latte/30 px-3 py-1.5 rounded-xl transition">
+          <a href="${item.mapUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-white bg-milk-mocha hover:bg-milk-espresso px-3.5 py-2 rounded-xl transition shadow-2xs">
             <span>📍 Google Maps 導航</span>
           </a>
         ` : '';
 
         return `
-          <div class="relative pl-6 pb-5 border-l-2 border-milk-latte/50 last:border-transparent last:pb-2">
-            <div class="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-milk-mocha ring-4 ring-milk-bg"></div>
-            <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs">
+          <div class="relative pl-6 pb-5 border-l-2 ${isBooked ? 'border-milk-sage' : 'border-milk-latte/60'} last:border-transparent last:pb-2">
+            <div class="absolute -left-[8px] top-1.5 w-3.5 h-3.5 rounded-full ${isBooked ? 'bg-milk-sage ring-4 ring-milk-sageBg' : 'bg-milk-mocha ring-4 ring-milk-bg'}"></div>
+            <div class="rounded-2xl p-4 border shadow-2xs ${isBooked ? 'bg-milk-sageBg/55 border-milk-sageBorder ring-1 ring-milk-sage/30' : 'bg-milk-card border-milk-border'}">
+              ${bookingBannerHtml}
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-xs font-bold text-milk-mocha tracking-wide">${item.time}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badge.cls}">${badge.label}</span>
+                <span class="text-sm font-bold ${isBooked ? 'text-milk-sage' : 'text-milk-mocha'} tracking-wide">${item.time}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full border ${badge.cls}">${badge.label}</span>
               </div>
-              <h3 class="text-sm font-bold text-milk-espresso leading-snug">${item.title}</h3>
-              <p class="text-xs text-milk-muted mt-1 leading-relaxed">${item.subtitle}</p>
-              ${item.note ? `<div class="mt-2 text-xs text-milk-espresso/90 bg-amber-50/70 border border-amber-200/70 rounded-xl p-2.5 leading-relaxed">💡 ${item.note}</div>` : ''}
+              <h3 class="text-base font-bold text-milk-espresso leading-snug">${item.title}</h3>
+              <p class="text-sm text-milk-muted mt-1 leading-relaxed">${item.subtitle}</p>
+              ${renderPhotoStrip(item.photos, item.title, item.mapUrl)}
+              ${item.note ? `<div class="mt-2.5 text-xs text-milk-espresso bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 leading-relaxed">💡 ${item.note}</div>` : ''}
               ${transportHtml}
               ${optionsHtml}
-              <div class="mt-3 pt-2.5 border-t border-milk-border/60 flex flex-wrap items-center justify-between gap-2">
+              <div class="mt-3.5 pt-3 border-t border-milk-border/60 flex flex-wrap items-center justify-between gap-2">
                 ${budgetStr || '<span></span>'}
                 ${navBtn}
               </div>
@@ -1017,20 +1198,20 @@
       }).join('');
 
       const bottomSpaHtml = dayObj.bottomSpa && dayObj.bottomSpa.length > 0 ? `
-        <div class="mt-4 bg-milk-card rounded-2xl p-4 border border-milk-latte/60 shadow-2xs">
-          <div class="flex items-center justify-between mb-2.5">
-            <h4 class="text-sm font-bold text-milk-espresso">💆 今日順路 SPA 推薦（置底選項）</h4>
-            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-milk-soft text-milk-mocha">時間彈性</span>
+        <div class="mt-4 bg-milk-card rounded-2xl p-4 border border-milk-latte/70 shadow-2xs">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-base font-bold text-milk-espresso">💆 今日順路 SPA 推薦（置底選項）</h4>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-milk-soft text-milk-mocha">時間彈性</span>
           </div>
-          <div class="space-y-2.5">
+          <div class="space-y-3">
             ${dayObj.bottomSpa.map(s => `
-              <div class="p-3 rounded-xl bg-milk-bg border border-milk-border flex items-start justify-between gap-2.5">
+              <div class="p-3.5 rounded-xl bg-milk-bg border border-milk-border flex items-start justify-between gap-3">
                 <div>
-                  <div class="text-xs font-bold text-milk-espresso">${s.name}</div>
-                  <div class="text-[10px] font-semibold text-milk-terracotta mt-0.5">${s.tag} · 預估 ${s.budgetTHB} THB (約 ${s.budgetTWD} TWD)</div>
-                  <p class="text-xs text-milk-muted mt-1">${s.desc}</p>
+                  <div class="text-sm font-bold text-milk-espresso">${s.name}</div>
+                  <div class="text-xs font-bold text-milk-terracotta mt-0.5">${s.tag} · 預估 ${s.budgetTHB} THB (約 ${s.budgetTWD} TWD)</div>
+                  <p class="text-xs text-milk-muted mt-1.5 leading-relaxed">${s.desc}</p>
                 </div>
-                <a href="${s.mapUrl}" target="_blank" rel="noopener" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-milk-mocha text-white text-[11px] font-bold">導航</a>
+                <a href="${s.mapUrl}" target="_blank" rel="noopener" class="shrink-0 px-3 py-2 rounded-xl bg-milk-mocha text-white text-xs font-bold">導航</a>
               </div>
             `).join('')}
           </div>
@@ -1044,15 +1225,18 @@
             ${dayPills}
           </div>
 
-          <!-- Day Header & Weather -->
-          <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs">
+          <!-- Day Header, Summary Badges & Weather -->
+          <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-milk-accent">DAY ${dayObj.day} · ${dayObj.date} (${dayObj.weekday})</span>
-              <span class="text-[11px] text-milk-muted">步調 Chill · 10:30 出門</span>
+              <span class="text-xs text-milk-muted font-medium">清邁慢旅</span>
             </div>
-            <h2 class="text-base font-bold text-milk-espresso mt-1">${dayObj.theme}</h2>
-            <div class="mt-2.5 px-3 py-2 rounded-xl bg-milk-bg border border-milk-border/80 text-xs text-milk-espresso flex items-center gap-2">
-              <span>🌤️</span>
+            <h2 class="text-lg font-bold text-milk-espresso leading-snug">${dayObj.theme}</h2>
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              ${summaryBadgesHtml}
+            </div>
+            <div class="px-3 py-2.5 rounded-xl bg-milk-bg border border-milk-border/80 text-xs text-milk-espresso flex items-center gap-2 leading-relaxed">
+              <span class="text-base">🌤️</span>
               <span>${dayObj.weather}</span>
             </div>
           </div>
@@ -1078,31 +1262,32 @@
       return `
         <div class="animate-view space-y-3.5">
           <div class="bg-milk-card rounded-2xl p-4 border border-milk-border">
-            <h2 class="text-base font-bold text-milk-espresso">💆 清邁精選 SPA 與按摩名店</h2>
-            <p class="text-xs text-milk-muted mt-1">12月底跨年旺季極易客滿，標註「建議提前預訂」之店家請務必提早預約。</p>
-            <div class="flex gap-1.5 overflow-x-auto no-scrollbar mt-3 pb-0.5">
+            <h2 class="text-lg font-bold text-milk-espresso">💆 清邁精選 SPA 與按摩名店</h2>
+            <p class="text-xs text-milk-muted mt-1 leading-relaxed">12月底跨年旺季極易客滿，標註「建議提前預訂」之店家請務必提早預約。</p>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar mt-3 pb-0.5">
               ${tags.map(t => `
-                <button onclick="setSpaFilter('${t}')" class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition ${state.spaFilter === t ? 'bg-milk-mocha text-white border-milk-mocha' : 'bg-milk-bg text-milk-espresso border-milk-border'}">
+                <button onclick="setSpaFilter('${t}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${state.spaFilter === t ? 'bg-milk-mocha text-white border-milk-mocha' : 'bg-milk-bg text-milk-espresso border-milk-border'}">
                   ${t}
                 </button>
               `).join('')}
             </div>
           </div>
 
-          <div class="space-y-3">
+          <div class="space-y-3.5">
             ${filtered.map(spa => `
               <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs">
                 <div class="flex items-start justify-between gap-2">
                   <div>
-                    <span class="text-[11px] font-bold text-milk-accent">📍 ${spa.area}</span>
-                    <h3 class="text-sm font-bold text-milk-espresso mt-0.5">${spa.name}</h3>
+                    <span class="text-xs font-bold text-milk-accent">📍 ${spa.area}</span>
+                    <h3 class="text-base font-bold text-milk-espresso mt-0.5">${spa.name}</h3>
                   </div>
-                  <a href="${spa.mapUrl}" target="_blank" rel="noopener" class="shrink-0 px-3 py-1.5 rounded-xl bg-milk-mocha text-white text-xs font-bold shadow-2xs">導航 ↗</a>
+                  <a href="${spa.mapUrl}" target="_blank" rel="noopener" class="shrink-0 px-3.5 py-2 rounded-xl bg-milk-mocha text-white text-xs font-bold shadow-2xs">導航 ↗</a>
                 </div>
-                <div class="flex flex-wrap gap-1.5 mt-2">
-                  ${spa.tags.map(tg => `<span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-milk-soft text-milk-mocha">${tg}</span>`).join('')}
+                ${renderPhotoStrip(spa.photos, spa.name, spa.mapUrl)}
+                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                  ${spa.tags.map(tg => `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-milk-soft text-milk-mocha">${tg}</span>`).join('')}
                 </div>
-                <div class="mt-2.5 text-xs font-semibold text-milk-espresso">預算參考：${spa.priceRange}</div>
+                <div class="mt-2.5 text-sm font-bold text-milk-espresso">預算參考：${spa.priceRange}</div>
                 <p class="text-xs text-milk-muted mt-1 leading-relaxed">${spa.note}</p>
               </div>
             `).join('')}
@@ -1120,64 +1305,84 @@
           <!-- Hotel Card -->
           <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-milk-soft text-milk-mocha">5 晚連住 · ${h.area}</span>
-              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">✓ Perry 已付清</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-milk-soft text-milk-mocha">5 晚連住 · ${h.area}</span>
+              <span class="text-xs font-bold text-milk-sage bg-milk-sageBg border border-milk-sageBorder px-3 py-1 rounded-full">✓ Perry 已付清</span>
             </div>
             <div>
-              <h2 class="text-base font-bold text-milk-espresso">${h.name}</h2>
-              <p class="text-xs text-milk-mocha font-medium">${h.chineseName} · ${h.roomType}</p>
+              <h2 class="text-lg font-bold text-milk-espresso">${h.name}</h2>
+              <p class="text-sm text-milk-mocha font-semibold">${h.chineseName} · ${h.roomType}</p>
             </div>
+            ${renderPhotoStrip(h.photos, h.name, h.mapUrl)}
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               <div class="p-3 rounded-xl bg-milk-bg border border-milk-border">
-                <div class="text-[10px] text-milk-muted">入住 Check-in</div>
-                <div class="text-xs font-bold text-milk-espresso mt-0.5">12/26 (六) 14:00 後</div>
-                <div class="text-[10px] text-milk-mocha mt-0.5">可提前寄放行李</div>
+                <div class="text-xs text-milk-muted">入住 Check-in</div>
+                <div class="text-sm font-bold text-milk-espresso mt-0.5">12/26 (六) 14:00 後</div>
+                <div class="text-xs text-milk-mocha mt-0.5">可提前寄放行李</div>
               </div>
               <div class="p-3 rounded-xl bg-milk-bg border border-milk-border">
-                <div class="text-[10px] text-milk-muted">退房 Check-out</div>
-                <div class="text-xs font-bold text-milk-espresso mt-0.5">12/31 (四) 12:00 前</div>
-                <div class="text-[10px] text-milk-mocha mt-0.5">預計 08:45 退房</div>
+                <div class="text-xs text-milk-muted">退房 Check-out</div>
+                <div class="text-sm font-bold text-milk-espresso mt-0.5">12/31 (四) 12:00 前</div>
+                <div class="text-xs text-milk-mocha mt-0.5">預計 08:45 退房</div>
               </div>
             </div>
-            <div class="p-3 rounded-xl bg-milk-bg border border-milk-border flex items-center justify-between">
+            <div class="p-3.5 rounded-xl bg-milk-bg border border-milk-border flex items-center justify-between">
               <div>
-                <div class="text-[11px] text-milk-muted">房費總計（已納入分帳系統）</div>
-                <div class="text-sm font-bold text-milk-espresso">${fmtTWD(h.totalTWD)} <span class="text-xs font-normal text-milk-muted">(每人約 ${fmtTWD(h.totalTWD / 3)})</span></div>
+                <div class="text-xs text-milk-muted">房費總計（已納入分帳系統）</div>
+                <div class="text-base font-bold text-milk-espresso">${fmtTWD(h.totalTWD)} <span class="text-xs font-normal text-milk-muted">(每人約 ${fmtTWD(h.totalTWD / 3)})</span></div>
               </div>
-              <a href="${h.mapUrl}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-milk-espresso text-white text-xs font-bold">飯店導航 ↗</a>
+              <a href="${h.mapUrl}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-milk-espresso text-white text-xs font-bold">飯店導航 ↗</a>
             </div>
           </div>
 
-          <!-- Flight Summary Card (No ticket/PNR numbers) -->
+          <!-- Confirmed Restaurant Bookings Summary -->
+          <div class="bg-milk-sageBg/70 rounded-2xl p-4 border border-milk-sageBorder shadow-2xs space-y-2.5">
+            <h3 class="text-base font-bold text-milk-sage">👑 已確認餐廳訂位總覽（3 人）</h3>
+            <div class="p-3 rounded-xl bg-white/90 border border-milk-sageBorder flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-milk-sage">12/29 (二) 19:00 · Balcony 陽台區</div>
+                <div class="text-sm font-bold text-milk-espresso">Ekachan The Wisdom of Ethnic Thai Cuisine</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Ekachan+The+Wisdom+of+Ethnic+Thai+Cuisine+Chiang+Mai" target="_blank" rel="noopener" class="shrink-0 px-3 py-1.5 rounded-xl bg-milk-sage text-white text-xs font-bold">導航</a>
+            </div>
+            <div class="p-3 rounded-xl bg-white/90 border border-milk-sageBorder flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-milk-sage">12/30 (三) 19:00 · 3 位</div>
+                <div class="text-sm font-bold text-milk-espresso">Neng Roasted Pork（脆皮烤豬）</div>
+              </div>
+              <a href="https://www.google.com/maps/search/?api=1&query=Neng+Roasted+Pork+Chiang+Mai" target="_blank" rel="noopener" class="shrink-0 px-3 py-1.5 rounded-xl bg-milk-sage text-white text-xs font-bold">導航</a>
+            </div>
+          </div>
+
+          <!-- Flight Summary Card -->
           <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs space-y-2.5">
-            <h3 class="text-sm font-bold text-milk-espresso">✈️ 航班與行李額度總覽</h3>
+            <h3 class="text-base font-bold text-milk-espresso">✈️ 航班與行李額度總覽</h3>
             <div class="p-3 rounded-xl bg-milk-bg border border-milk-border space-y-1">
               <div class="flex justify-between text-xs font-bold text-milk-espresso">
-                <span>12/26 去程 · Susan（中華航空 CI851）</span>
+                <span>12/26 去程 · Susan（華航 CI851）</span>
                 <span class="text-milk-mocha">07:20 TPE T1 ➔ 10:25 CNX</span>
               </div>
-              <div class="text-[11px] text-milk-muted">行李額度：託運 2 件＋手提 1 件 (7kg)</div>
+              <div class="text-xs text-milk-muted">行李額度：託運 2 件＋手提 1 件 (7kg)</div>
             </div>
             <div class="p-3 rounded-xl bg-milk-bg border border-milk-border space-y-1">
               <div class="flex justify-between text-xs font-bold text-milk-espresso">
                 <span>12/26 去程 · Jei & Perry</span>
                 <span class="text-milk-mocha">13:05 TPE T2 ➔ 16:00 CNX</span>
               </div>
-              <div class="text-[11px] text-milk-muted">抵達後搭 Grab 前往飯店與 Susan 會合</div>
+              <div class="text-xs text-milk-muted">抵達後搭 Grab 前往飯店與 Susan 會合</div>
             </div>
             <div class="p-3 rounded-xl bg-milk-bg border border-milk-border space-y-1">
               <div class="flex justify-between text-xs font-bold text-milk-espresso">
                 <span>12/31 回程 · 三人同班機（CI852）</span>
                 <span class="text-milk-mocha">11:25 CNX ➔ 15:55 TPE T1</span>
               </div>
-              <div class="text-[11px] text-milk-muted">行李額度：每人 1 件 23kg 託運＋1 件手提 (7kg)</div>
+              <div class="text-xs text-milk-muted">行李額度：每人 1 件 23kg 託運＋1 件手提 (7kg)</div>
             </div>
           </div>
 
           <!-- Weather & Packing Guide -->
           <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs">
-            <h3 class="text-sm font-bold text-milk-espresso">🧥 清邁 12 月底天氣與穿搭建議</h3>
-            <div class="mt-1.5 text-xs font-semibold text-milk-mocha">${w.season} · 氣溫 ${w.tempRange}</div>
+            <h3 class="text-base font-bold text-milk-espresso">🧥 清邁 12 月底天氣與穿搭建議</h3>
+            <div class="mt-1.5 text-sm font-bold text-milk-mocha">${w.season} · 氣溫 ${w.tempRange}</div>
             <p class="text-xs text-milk-muted mt-1.5 leading-relaxed">${w.outfitAdvice}</p>
           </div>
         </div>
@@ -1199,10 +1404,10 @@
         <div class="animate-view space-y-3.5">
           <div class="bg-milk-card rounded-2xl p-4 border border-milk-border">
             <div class="flex items-center justify-between">
-              <h2 class="text-base font-bold text-milk-espresso">🧳 行前行政與行李清單</h2>
-              <span class="text-xs font-bold text-milk-mocha bg-milk-soft px-2.5 py-1 rounded-full">${doneCount} / ${total} 完成</span>
+              <h2 class="text-lg font-bold text-milk-espresso">🧳 行前行政與行李清單</h2>
+              <span class="text-xs font-bold text-milk-mocha bg-milk-soft px-3 py-1 rounded-full">${doneCount} / ${total} 完成</span>
             </div>
-            <div class="w-full h-2 bg-milk-soft rounded-full overflow-hidden mt-2.5">
+            <div class="w-full h-2.5 bg-milk-soft rounded-full overflow-hidden mt-3">
               <div class="h-full bg-milk-mocha transition-all duration-300" style="width: ${(doneCount / total) * 100}%"></div>
             </div>
           </div>
@@ -1211,14 +1416,14 @@
             const items = TRIP_DATA.defaultChecklist.filter(i => i.category === cat);
             return `
               <div class="bg-milk-card rounded-2xl p-4 border border-milk-border space-y-2.5">
-                <h3 class="text-xs font-bold text-milk-mocha uppercase tracking-wider">${cat}</h3>
+                <h3 class="text-sm font-bold text-milk-mocha tracking-wider">${cat}</h3>
                 <div class="space-y-2">
                   ${items.map(item => {
                     const checked = !!state.checklistState[item.id];
                     return `
-                      <label onclick="toggleCheckItem('${item.id}')" class="flex items-start gap-3 p-2.5 rounded-xl bg-milk-bg border border-milk-border/80 cursor-pointer active:scale-[0.99] transition">
+                      <label onclick="toggleCheckItem('${item.id}')" class="flex items-start gap-3 p-3 rounded-xl bg-milk-bg border border-milk-border/80 cursor-pointer active:scale-[0.99] transition">
                         <input type="checkbox" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-[#8C6D53] rounded pointer-events-none" />
-                        <span class="text-xs leading-relaxed ${checked ? 'line-through text-milk-muted' : 'text-milk-espresso font-medium'}">${item.task}</span>
+                        <span class="text-sm leading-relaxed ${checked ? 'line-through text-milk-muted' : 'text-milk-espresso font-medium'}">${item.task}</span>
                       </label>
                     `;
                   }).join('')}
@@ -1252,10 +1457,9 @@
 
       const net = {};
       members.forEach(m => {
-        net[m] = paid[m] - owed[m]; // Positive = should receive, Negative = should pay
+        net[m] = paid[m] - owed[m];
       });
 
-      // Greedy transfer calculation
       const debtors = [];
       const creditors = [];
       members.forEach(m => {
@@ -1289,21 +1493,21 @@
           <div class="bg-milk-espresso text-white rounded-2xl p-4 shadow-md">
             <div class="flex items-center justify-between">
               <div>
-                <div class="text-[11px] text-milk-latte">全團累計總支出（統一台幣結算）</div>
+                <div class="text-xs text-milk-latte">全團累計總支出（統一台幣結算）</div>
                 <div class="text-2xl font-bold mt-0.5">${fmtTWD(totalGroupTWD)}</div>
               </div>
-              <button onclick="openExpenseModal()" class="px-4 py-2.5 rounded-xl bg-milk-latte text-milk-espresso font-bold text-xs shadow-sm active:scale-95 transition">
+              <button onclick="openExpenseModal()" class="px-4 py-3 rounded-xl bg-milk-latte text-milk-espresso font-bold text-sm shadow-sm active:scale-95 transition">
                 ＋ 記一筆
               </button>
             </div>
-            <div class="text-[10px] text-milk-latte/90 mt-2">匯率基準：1 THB = 0.97 TWD｜台幣代墊直接計入分攤</div>
+            <div class="text-xs text-milk-latte/90 mt-2">匯率基準：1 THB = 0.97 TWD｜台幣代墊直接計入分攤</div>
           </div>
 
           <!-- Splitwise Settlement Card -->
           <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-milk-espresso">⚖️ Splitwise 智慧分帳結算</h3>
-              <span class="text-[10px] text-milk-muted">即時自動計算</span>
+              <h3 class="text-base font-bold text-milk-espresso">⚖️ Splitwise 智慧分帳結算</h3>
+              <span class="text-xs text-milk-muted">即時自動計算</span>
             </div>
 
             <div class="grid grid-cols-3 gap-2">
@@ -1312,11 +1516,11 @@
                 const isPlus = n >= 0.5;
                 const isMinus = n <= -0.5;
                 return `
-                  <div class="p-2.5 rounded-xl bg-milk-bg border border-milk-border text-center">
-                    <div class="text-xs font-bold text-milk-espresso">${m}</div>
-                    <div class="text-[10px] text-milk-muted mt-0.5">實付 ${Math.round(paid[m]).toLocaleString()}</div>
-                    <div class="text-[10px] text-milk-muted">應攤 ${Math.round(owed[m]).toLocaleString()}</div>
-                    <div class="mt-1 text-xs font-bold ${isPlus ? 'text-emerald-700' : isMinus ? 'text-rose-600' : 'text-milk-muted'}">
+                  <div class="p-3 rounded-xl bg-milk-bg border border-milk-border text-center">
+                    <div class="text-sm font-bold text-milk-espresso">${m}</div>
+                    <div class="text-xs text-milk-muted mt-0.5">實付 ${Math.round(paid[m]).toLocaleString()}</div>
+                    <div class="text-xs text-milk-muted">應攤 ${Math.round(owed[m]).toLocaleString()}</div>
+                    <div class="mt-1.5 text-xs font-bold ${isPlus ? 'text-emerald-700' : isMinus ? 'text-rose-600' : 'text-milk-muted'}">
                       ${isPlus ? `應收 +${Math.round(n).toLocaleString()}` : isMinus ? `應付 ${Math.round(n).toLocaleString()}` : '已結清'}
                     </div>
                   </div>
@@ -1324,12 +1528,12 @@
               }).join('')}
             </div>
 
-            <div class="p-3 rounded-xl bg-milk-bg border border-milk-border/80 space-y-1.5">
-              <div class="text-[11px] font-bold text-milk-mocha">💸 建議轉帳結清方式（台幣）：</div>
+            <div class="p-3 rounded-xl bg-milk-bg border border-milk-border/80 space-y-2">
+              <div class="text-xs font-bold text-milk-mocha">💸 建議轉帳結清方式（台幣）：</div>
               ${transfers.length === 0
                 ? `<div class="text-xs text-milk-muted">目前帳目完全平衡，無需轉帳。</div>`
                 : transfers.map(t => `
-                    <div class="flex items-center justify-between text-xs bg-milk-card px-3 py-2 rounded-lg border border-milk-border">
+                    <div class="flex items-center justify-between text-sm bg-milk-card px-3.5 py-2.5 rounded-xl border border-milk-border">
                       <span><strong class="text-milk-espresso">${t.from}</strong> ➔ 轉給 <strong class="text-milk-espresso">${t.to}</strong></span>
                       <span class="font-bold text-milk-mocha">${fmtTWD(t.amount)}</span>
                     </div>
@@ -1341,36 +1545,36 @@
           <!-- Expense List -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between px-1">
-              <h3 class="text-xs font-bold text-milk-mocha">消費明細（共 ${state.expenses.length} 筆）</h3>
-              <span class="text-[10px] text-milk-muted">點擊照片可放大收據</span>
+              <h3 class="text-sm font-bold text-milk-mocha">消費明細（共 ${state.expenses.length} 筆）</h3>
+              <span class="text-xs text-milk-muted">點擊照片可放大收據</span>
             </div>
 
             ${state.expenses.map(exp => {
               const origStr = exp.currency === 'THB'
-                ? `${Number(exp.amount).toLocaleString()} THB ➔ `
+                ? `${Number(exp.amount).toLocaleString()} THB`
                 : '';
               const splitText = (exp.splitBetween || []).join('、');
               return `
-                <div class="bg-milk-card rounded-2xl p-3.5 border border-milk-border shadow-2xs">
+                <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs">
                   <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0 flex-1">
                       <div class="flex items-center gap-1.5">
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-milk-soft text-milk-mocha">${exp.category || '消費'}</span>
-                        <span class="text-[10px] text-milk-muted">${exp.date || ''}</span>
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-milk-soft text-milk-mocha">${exp.category || '消費'}</span>
+                        <span class="text-xs text-milk-muted">${exp.date || ''}</span>
                       </div>
-                      <h4 class="text-sm font-bold text-milk-espresso mt-1 truncate">${exp.title}</h4>
-                      <div class="text-[11px] text-milk-muted mt-0.5">
+                      <h4 class="text-base font-bold text-milk-espresso mt-1 truncate">${exp.title}</h4>
+                      <div class="text-xs text-milk-muted mt-0.5">
                         <strong class="text-milk-mocha">${exp.paidBy}</strong> 先付 · 分攤：${splitText}
                       </div>
-                      ${exp.note ? `<div class="text-[11px] text-milk-muted mt-0.5">備註：${exp.note}</div>` : ''}
+                      ${exp.note ? `<div class="text-xs text-milk-muted mt-0.5">備註：${exp.note}</div>` : ''}
                     </div>
                     <div class="text-right shrink-0">
-                      <div class="text-sm font-bold text-milk-espresso">${fmtTWD(exp.amountTWD)}</div>
-                      ${origStr ? `<div class="text-[10px] text-milk-muted">${origStr.replace(' ➔ ', '')}</div>` : ''}
+                      <div class="text-base font-bold text-milk-espresso">${fmtTWD(exp.amountTWD)}</div>
+                      ${origStr ? `<div class="text-xs text-milk-muted">${origStr}</div>` : ''}
                       <div class="flex items-center justify-end gap-1.5 mt-2">
-                        ${exp.receiptBase64 ? `<button onclick="viewReceipt('${exp.id}')" class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-800">🧾 收據</button>` : ''}
-                        <button onclick="openExpenseModal('${exp.id}')" class="px-2 py-1 rounded-lg bg-milk-soft text-[10px] font-bold text-milk-mocha">編輯</button>
-                        <button onclick="deleteExpense('${exp.id}')" class="px-2 py-1 rounded-lg bg-rose-50 text-[10px] font-bold text-rose-600">刪除</button>
+                        ${exp.receiptBase64 ? `<button onclick="viewReceipt('${exp.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">🧾 收據</button>` : ''}
+                        <button onclick="openExpenseModal('${exp.id}')" class="px-2.5 py-1 rounded-lg bg-milk-soft text-xs font-bold text-milk-mocha">編輯</button>
+                        <button onclick="deleteExpense('${exp.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-xs font-bold text-rose-600">刪除</button>
                       </div>
                     </div>
                   </div>
@@ -1385,7 +1589,6 @@
     // 6. Google Calendar Style Overview (Week starts on Monday)
     function renderCalendarView() {
       const weekdays = ['一', '二', '三', '四', '五', '六', '日'];
-      // Dec 2026: Dec 1 is Tuesday -> Monday start means 1 empty cell before Dec 1
       const emptyCells = 1;
       const daysInDec = 31;
       const tripMap = {};
@@ -1396,23 +1599,23 @@
 
       let gridHtml = '';
       for (let e = 0; e < emptyCells; e++) {
-        gridHtml += `<div class="min-h-[76px] rounded-xl bg-milk-bg/40 border border-transparent"></div>`;
+        gridHtml += `<div class="min-h-[82px] rounded-xl bg-milk-bg/40 border border-transparent"></div>`;
       }
       for (let day = 1; day <= daysInDec; day++) {
         const t = tripMap[day];
         if (t) {
           gridHtml += `
-            <button onclick="jumpToDay(${t.day})" class="min-h-[76px] p-1.5 rounded-xl bg-milk-espresso text-white border border-milk-espresso flex flex-col justify-between text-left shadow-xs active:scale-95 transition">
+            <button onclick="jumpToDay(${t.day})" class="min-h-[82px] p-1.5 rounded-xl bg-milk-espresso text-white border border-milk-espresso flex flex-col justify-between text-left shadow-xs active:scale-95 transition">
               <div class="flex items-center justify-between w-full">
                 <span class="text-xs font-bold">${day}</span>
-                <span class="text-[9px] px-1 rounded bg-milk-latte text-milk-espresso font-bold">D${t.day}</span>
+                <span class="text-[10px] px-1 rounded bg-milk-latte text-milk-espresso font-bold">D${t.day}</span>
               </div>
-              <div class="text-[10px] leading-tight font-medium text-milk-bg line-clamp-3 mt-1">${t.shortTitle}</div>
+              <div class="text-[11px] leading-tight font-medium text-milk-bg line-clamp-3 mt-1">${t.shortTitle}</div>
             </button>
           `;
         } else {
           gridHtml += `
-            <div class="min-h-[76px] p-1.5 rounded-xl bg-milk-card border border-milk-border/60 flex flex-col justify-between opacity-55">
+            <div class="min-h-[82px] p-1.5 rounded-xl bg-milk-card border border-milk-border/60 flex flex-col justify-between opacity-55">
               <span class="text-xs font-semibold text-milk-muted">${day}</span>
             </div>
           `;
@@ -1424,13 +1627,13 @@
           <div class="bg-milk-card rounded-2xl p-4 border border-milk-border shadow-2xs">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <h2 class="text-base font-bold text-milk-espresso">📅 2026 年 12 月行程月曆</h2>
+                <h2 class="text-lg font-bold text-milk-espresso">📅 2026 年 12 月行程月曆</h2>
                 <p class="text-xs text-milk-muted">每週起始日：星期一｜點擊深色日期格可跳轉當天詳細行程</p>
               </div>
             </div>
 
             <div class="grid grid-cols-7 gap-1.5 text-center mb-1.5">
-              ${weekdays.map(w => `<div class="text-[11px] font-bold text-milk-mocha py-1">${w}</div>`).join('')}
+              ${weekdays.map(w => `<div class="text-xs font-bold text-milk-mocha py-1">${w}</div>`).join('')}
             </div>
 
             <div class="grid grid-cols-7 gap-1.5">
@@ -1475,7 +1678,7 @@
       } else {
         document.getElementById('expenseModalHeading').textContent = '新增消費紀錄';
         document.getElementById('expId').value = '';
-        setFormCurrency('THB'); // Default THB as requested
+        setFormCurrency('THB');
         selectPaidBy('Susan');
         state.formSplit = ['Susan', 'Jei', 'Perry'];
         refreshSplitButtons();
@@ -1494,11 +1697,11 @@
       const btnTWD = document.getElementById('btnCurrTWD');
       document.getElementById('currPrefix').textContent = curr;
       if (curr === 'THB') {
-        btnTHB.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-milk-mocha text-white transition';
-        btnTWD.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md text-milk-muted transition';
+        btnTHB.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-milk-mocha text-white transition';
+        btnTWD.className = 'px-3 py-1 text-xs font-bold rounded-lg text-milk-muted transition';
       } else {
-        btnTWD.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-milk-mocha text-white transition';
-        btnTHB.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md text-milk-muted transition';
+        btnTWD.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-milk-mocha text-white transition';
+        btnTHB.className = 'px-3 py-1 text-xs font-bold rounded-lg text-milk-muted transition';
       }
       updateConvertedPreview();
     };
@@ -1519,15 +1722,15 @@
       document.querySelectorAll('.paid-btn').forEach(btn => {
         const active = btn.dataset.member === member;
         btn.className = active
-          ? 'paid-btn py-2 rounded-xl text-xs font-bold border border-milk-mocha bg-milk-mocha text-white'
-          : 'paid-btn py-2 rounded-xl text-xs font-bold border border-milk-border bg-milk-bg text-milk-espresso';
+          ? 'paid-btn py-2.5 rounded-xl text-sm font-bold border border-milk-mocha bg-milk-mocha text-white'
+          : 'paid-btn py-2.5 rounded-xl text-sm font-bold border border-milk-border bg-milk-bg text-milk-espresso';
       });
     };
 
     window.toggleSplitMember = function(member) {
       const idx = state.formSplit.indexOf(member);
       if (idx > -1) {
-        if (state.formSplit.length === 1) return; // Must keep at least 1 person
+        if (state.formSplit.length === 1) return;
         state.formSplit.splice(idx, 1);
       } else {
         state.formSplit.push(member);
@@ -1546,8 +1749,8 @@
         const active = state.formSplit.includes(m);
         btn.textContent = active ? `✓ ${m}` : m;
         btn.className = active
-          ? 'split-btn py-2 rounded-xl text-xs font-bold border border-milk-mocha bg-milk-soft text-milk-espresso'
-          : 'split-btn py-2 rounded-xl text-xs font-bold border border-milk-border bg-milk-bg text-milk-muted';
+          ? 'split-btn py-2.5 rounded-xl text-sm font-bold border border-milk-mocha bg-milk-soft text-milk-espresso'
+          : 'split-btn py-2.5 rounded-xl text-sm font-bold border border-milk-border bg-milk-bg text-milk-muted';
       });
     }
 
